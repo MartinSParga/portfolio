@@ -129,6 +129,16 @@ h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; font-weight: 700; let
 .talk { text-align: center; color: var(--ink-2); max-width: 40em; margin: 40px auto 0; }
 @media (max-width: 760px) { .jobs { grid-template-columns: 1fr; } .job { padding: 24px; } }
 
+/* Certifications */
+.certs { background: var(--white); padding: clamp(80px, 11vw, 130px) 0; }
+.cert-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cert { background: var(--gray); border-radius: 18px; padding: 28px 32px; }
+.cert:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cert .when { font-size: 14px; color: var(--ink-2); margin: 0 0 8px; }
+.cert h3 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; margin: 0; }
+.cert .issuer { font-size: 16px; color: var(--ink-2); margin: 4px 0 16px; }
+@media (max-width: 760px) { .cert-list { grid-template-columns: 1fr; } .cert { padding: 24px; } }
+
 /* Contact */
 .contact { background: var(--white); text-align: center; padding: clamp(80px, 11vw, 130px) var(--gutter); }
 .contact h2 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; letter-spacing: -0.04em; margin: 0; line-height: 1.05; }

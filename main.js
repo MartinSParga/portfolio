@@ -182,9 +182,18 @@ const PROJECTS = [
   }
 ];
 
+// Certificaciones, en el mismo orden que en LinkedIn. `url` es la página de verificación de la credencial.
+const CERTS = [
+  { name: 'Introduction to Claude Tag', issuer: 'Anthropic · Claude Academy', when: { es: 'Dic 2026', en: 'Dec 2026' }, url: 'https://academy.claude.com/verify/0eaa44ebf09010a5309ab57e6e665fdf' },
+  { name: 'Claude Platform 101', issuer: 'Anthropic · Claude Academy', when: { es: 'Dic 2026', en: 'Dec 2026' }, url: 'https://academy.claude.com/verify/4a4e7b30ff8db7452adf5ddd0b3f9988' },
+  { name: 'Introduction to Claude Cowork', issuer: 'Anthropic · Claude Academy', when: { es: 'Dic 2026', en: 'Dec 2026' }, url: 'https://academy.claude.com/verify/af7c6bc237563bfa73b8a653e4a0c51e' },
+  { name: 'Claude 101', issuer: 'Anthropic · Claude Academy', when: { es: 'Dic 2026', en: 'Dec 2026' }, url: 'https://academy.claude.com/verify/27748eb1a32480d498807eb5f2c2b9a3' },
+  { name: 'Claude Code 101', issuer: 'Anthropic · Claude Academy', when: { es: 'Dic 2026', en: 'Dec 2026' }, url: 'https://academy.claude.com/verify/dcc020d702e81a6bf725cece9afbfb06' }
+];
+
 const UI = {
   es: {
-    'nav.work': 'Productos', 'nav.path': 'Trayectoria', 'nav.contact': 'Contacto',
+    'nav.work': 'Productos', 'nav.path': 'Trayectoria', 'nav.certs': 'Certificaciones', 'nav.contact': 'Contacto',
     'hero.role': 'Martín Souto Parga · Product Manager',
     'hero.title': 'Defino productos y luego los construyo.',
     'hero.lede': 'Trabajo en producto desde 2022. Estos son los ocho productos que he desarrollado de forma independiente, entre ellos uno adquirido por una empresa estadounidense y otro en producción para una flota de 1.500 vehículos.',
@@ -198,12 +207,13 @@ const UI = {
     'path.onemint.when': 'Ene 2022 – Sep 2023 · Seattle, WA (remoto)',
     'path.onemint.body': 'Plataforma Web3. Configuración y control de calidad de las colecciones NFT del programa Odyssey de Starbucks y de OKX, propuestas de producto para distintos sectores y principal punto de contacto entre clientes y equipo interno.',
     'path.talk': 'En 2025 impartí una charla al profesorado del Colegio Compañía de María sobre el uso de la IA en el aula y su gestión por parte del alumnado.',
+    'certs.title': 'Certificaciones', 'certs.view': 'Ver credencial',
     'contact.title': 'Contacto',
     'contact.body': 'Busco equipos en los que el Product Manager participe también en la construcción del producto.',
     'foot': 'Desarrollado con Claude Code y publicado en Vercel.'
   },
   en: {
-    'nav.work': 'Products', 'nav.path': 'Experience', 'nav.contact': 'Contact',
+    'nav.work': 'Products', 'nav.path': 'Experience', 'nav.certs': 'Certifications', 'nav.contact': 'Contact',
     'hero.role': 'Martín Souto Parga · Product Manager',
     'hero.title': 'I define products, then I build them.',
     'hero.lede': 'I have worked in product since 2022. These are the eight products I have developed independently, including one acquired by a US company and one in production for a 1,500-vehicle fleet.',
@@ -217,6 +227,7 @@ const UI = {
     'path.onemint.when': 'Jan 2022 – Sep 2023 · Seattle, WA (remote)',
     'path.onemint.body': 'Web3 platform. Set-up and quality control of the NFT collections for Starbucks’ Odyssey programme and OKX, product proposals for several industries, and the main point of contact between clients and the internal team.',
     'path.talk': 'In 2025 I gave a talk to teachers at Colegio Compañía de María on the use of AI in the classroom and how to manage students’ use of it.',
+    'certs.title': 'Certifications', 'certs.view': 'View credential',
     'contact.title': 'Contact',
     'contact.body': 'I am looking for teams where the Product Manager is also involved in building the product.',
     'foot': 'Developed with Claude Code and deployed on Vercel.'
@@ -273,6 +284,14 @@ function render(lang) {
       </div>
     </article>`;
   }).join('');
+
+  $('#cert-list').innerHTML = CERTS.map(c => `
+    <li class="cert">
+      <p class="when">${esc(t(c.when, lang))}</p>
+      <h3>${esc(c.name)}</h3>
+      <p class="issuer">${esc(c.issuer)}</p>
+      <a class="link" href="${c.url}" target="_blank" rel="noopener" aria-label="${UI[lang]['certs.view']}: ${esc(c.name)}">${UI[lang]['certs.view']} ›</a>
+    </li>`).join('');
 }
 
 function initialLang() {
