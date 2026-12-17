@@ -209,8 +209,7 @@ const UI = {
     'path.talk': 'En 2025 impartí una charla al profesorado del Colegio Compañía de María sobre el uso de la IA en el aula y su gestión por parte del alumnado.',
     'certs.title': 'Certificaciones', 'certs.view': 'Ver credencial',
     'contact.title': 'Contacto',
-    'contact.body': 'Busco equipos en los que el Product Manager participe también en la construcción del producto.',
-    'foot': 'Desarrollado con Claude Code y publicado en Vercel.'
+    'contact.body': 'Busco equipos en los que el Product Manager participe también en la construcción del producto.'
   },
   en: {
     'nav.work': 'Products', 'nav.path': 'Experience', 'nav.certs': 'Certifications', 'nav.contact': 'Contact',
@@ -229,8 +228,7 @@ const UI = {
     'path.talk': 'In 2025 I gave a talk to teachers at Colegio Compañía de María on the use of AI in the classroom and how to manage students’ use of it.',
     'certs.title': 'Certifications', 'certs.view': 'View credential',
     'contact.title': 'Contact',
-    'contact.body': 'I am looking for teams where the Product Manager is also involved in building the product.',
-    'foot': 'Developed with Claude Code and deployed on Vercel.'
+    'contact.body': 'I am looking for teams where the Product Manager is also involved in building the product.'
   }
 };
 
